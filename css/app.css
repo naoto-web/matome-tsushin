@@ -106,6 +106,24 @@ main { padding: 0 16px; }
 .card.read .state { color: var(--accent); }
 .card .state { font-size: 11px; color: var(--fg-faint); }
 
+/* 🎧ながら聴きの棚（nagara.js・11/29） */
+.card.ng { padding: 10px 10px 6px; }
+.ng-row { display: flex; gap: 10px; align-items: flex-start; }
+.ng-thumb { position: relative; flex: none; width: 128px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--sunk); }
+.ng-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ng-thumb span { position: absolute; right: 4px; bottom: 4px; background: rgba(0, 0, 0, .75); color: #fff; font-size: 11px; font-weight: 700; border-radius: 4px; padding: 0 4px; }
+.ng-main { flex: 1; min-width: 0; }
+.ng-meta { font-size: 12px; color: var(--fg-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ng-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14.5px; font-weight: 600; line-height: 1.4; margin-top: 2px; color: var(--fg); text-decoration: none; word-break: break-word; }
+.card.ng .lead { margin: 6px 0 2px; }
+.ng-btns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 4px; }
+.ng-btns button { border: 1px solid var(--line); background: var(--sunk); border-radius: 10px; padding: 4px 0 3px; font-size: 18px; line-height: 1.2; display: flex; flex-direction: column; align-items: center; }
+.ng-btns button small { font-size: 9.5px; color: var(--fg-dim); white-space: nowrap; }
+.ng-btns button:active { background: var(--accent-soft); }
+.ng-hist { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--fg-dim); margin-top: 6px; }
+.ng-hist button { border: 1px solid var(--line); background: var(--sunk); border-radius: 8px; padding: 2px 8px; font-size: 12px; }
+.card.ng.done .ng-thumb { width: 96px; }
+
 .empty { text-align: center; color: var(--fg-dim); padding: 48px 0; }
 .empty b { display: block; font-size: 20px; color: var(--fg); margin-bottom: 4px; }
 .info { font-size: 12px; color: var(--fg-dim); margin: 0 2px 8px; }
