@@ -136,6 +136,8 @@ var UI = (function () {
       '<button data-act="good" class="' + (it.fb === 'good' ? 'on' : '') + '" aria-label="いいね">👍</button>' +
       '<button data-act="bad" class="' + (it.fb === 'bad' ? 'on' : '') + '" aria-label="いまいち">👎</button>' +
       '<button data-act="later" class="' + (it.later ? 'on' : '') + '" aria-label="あとで見る">🔖</button>' +
+      // 📝＝まとめノートに残す（nokosu.js・11/30）
+      '<button data-act="memo" aria-label="まとめノートに残す">📝</button>' +
       '</div></article>';
   }
 
