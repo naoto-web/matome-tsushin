@@ -50,7 +50,7 @@ var Nagara = (function () {
           (it.reason ? '<div class="lead">' + esc(it.reason) + '</div>' : '') +
           '<div class="ng-btns">' + BTNS.map(function (b) {
             return '<button data-ng-press="' + b[0] + '">' + b[1] + '<small>' + b[0] + '</small></button>';
-          }).join('') + '</div></article>';
+          }).join('') + '</div><button class="ng-memo" data-ng-memo>📝 まとめノートに残す（一言メモ）</button></article>';
       }).join('') + '</div>' : '<div class="empty"><b>棚が空です</b>毎日 6:30 と 21:00 に、PCのタスクが5本まで補充します</div>';
     }
     el.innerHTML = h;
@@ -66,7 +66,7 @@ var Nagara = (function () {
     return h + '<div class="list">' + list.map(function (it) {
       return '<article class="card ng done" data-vid="' + esc(it.vid) + '"><div class="ng-row">' + itemHead(it) + '</div>' +
         '<div class="ng-hist"><span>' + (mark[it.state] || '') + ' ' + esc(it.state) + '・' + (it.shelf === '筋トレ' ? '🏋️' : '🚶') + ' ' + esc(it.pressed.substring(5, 16).replace('-', '/')) + '</span>' +
-        '<button data-ng-undo>↩ 棚に戻す</button></div></article>';
+        '<span><button data-ng-memo>📝 残す</button> <button data-ng-undo>↩ 棚に戻す</button></span></div></article>';
     }).join('') + '</div>';
   }
 
@@ -118,6 +118,15 @@ var Nagara = (function () {
     if (f) { histFilter = f.dataset.ngFilter; render(); return; }
     var b = e.target.closest('[data-ng-press]');
     if (b) { press(b.closest('[data-vid]').dataset.vid, b.dataset.ngPress); return; }
+    // 📝まとめノートに残す（nokosu.js・11/30）＝棚にあるものも、押したあとの「これまで」からも
+    var m = e.target.closest('[data-ng-memo]');
+    if (m) {
+      var vid = m.closest('[data-vid]').dataset.vid;
+      var all = data.history.concat(data.shelves['ウォーキング'] || [], data.shelves['筋トレ'] || []);
+      var i = find(vid, all);
+      if (i >= 0) Nokosu.open({ title: all[i].title, url: ytUrl(vid), zairyo: 'チャンネル：' + all[i].channel, from: 'ながら棚' });
+      return;
+    }
     var u = e.target.closest('[data-ng-undo]');
     if (u) press(u.closest('[data-vid]').dataset.vid, '');
   });
