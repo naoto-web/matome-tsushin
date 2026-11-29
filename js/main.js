@@ -17,7 +17,7 @@ var Main = (function () {
     showSouba(res.souba);
   }
 
-  // 一番上のバーのドル円・日経平均・オルカン（GASが6・12・18・21時に更新・11/16・オルカンは11/29）。▲は緑・▼は赤（11/29 Naotoの希望で逆にした）
+  // 一番上のバーのドル円・日経平均・オルカン（GASが6・12・18時に更新・11/16・オルカンは11/29）。▲は緑・▼は赤（11/29 Naotoの希望で逆にした）
   // オルカンは「1月1日に100万円買っていたら今いくらか」（unit＝円・毎年1月にリセット・GAS側で計算）。長押し・ホバーで note
   function showSouba(s) {
     var el = document.getElementById('souba');
