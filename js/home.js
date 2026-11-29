@@ -24,6 +24,7 @@ var Cards = (function () {
       var act = btn.dataset.act;
       if (act === 'good') Sheets.feedback(it, true);
       if (act === 'bad') Sheets.feedback(it, false);
+      if (act === 'memo') Nokosu.open(Nokosu.fromCard(it));
       if (act === 'later') {
         it.later = !it.later;
         btn.classList.toggle('on', it.later);
