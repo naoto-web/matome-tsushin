@@ -48,8 +48,10 @@ input, select, textarea { font: inherit; color: var(--fg); }
   background: var(--bg); border-bottom: 1px solid var(--line);
 }
 .top h1 { font-size: 18px; margin: 0; letter-spacing: .04em; }
-.souba { margin-left: auto; margin-right: 10px; font-size: 12px; line-height: 1.35; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.souba .nm { color: var(--fg-dim); margin-right: 5px; }
+.souba { margin-left: auto; margin-right: 10px; font-size: 12px; line-height: 1.35; font-variant-numeric: tabular-nums; white-space: nowrap;
+  display: grid; grid-template-columns: auto auto auto; column-gap: 6px; }
+.souba .nm { color: var(--fg-dim); text-align: left; }
+.souba .pr, .souba b { text-align: right; }
 .souba b { font-weight: 700; }
 .souba b.up { color: var(--ok); }
 .souba b.down { color: var(--ng); }.souba:not([hidden]) + .install-btn { margin-left: 0; }
