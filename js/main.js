@@ -18,7 +18,7 @@ var Main = (function () {
   }
 
   // 一番上のバーのドル円・日経平均・オルカン（GASが6・12・18・21時に更新・11/16・オルカンは11/29）。▲は緑・▼は赤（11/29 Naotoの希望で逆にした）
-  // オルカンだけ fromHigh（設定来の最高値から何％下か）を「高値−8.7%」で添える。最高値の日は「高値更新」
+  // オルカンは「1月1日に100万円買っていたら今いくらか」（unit＝円・毎年1月にリセット・GAS側で計算）。長押し・ホバーで note
   function showSouba(s) {
     var el = document.getElementById('souba');
     if (!s || !s.items || !s.items.length) { el.hidden = true; return; }
@@ -28,10 +28,9 @@ var Main = (function () {
       var opt = { minimumFractionDigits: it.digits, maximumFractionDigits: it.digits };
       var cls = it.diff > 0 ? 'up' : it.diff < 0 ? 'down' : '';
       var mark = it.diff > 0 ? '▲' : it.diff < 0 ? '▼' : '±';
-      return '<div><span class="nm">' + it.name + '</span>' + Number(it.price).toLocaleString('ja-JP', opt) +
-        ' <b class="' + cls + '">' + mark + Math.abs(it.diff).toLocaleString('ja-JP', opt) + '</b>' +
-        (typeof it.fromHigh === 'number' ? ' <span class="hi">' + (it.fromHigh < 0 ? '高値−' + Math.abs(it.fromHigh).toFixed(1) + '%' : '高値更新') + '</span>' : '') +
-        '</div>';
+      return '<div' + (it.note ? ' title="' + it.note + '"' : '') + '><span class="nm">' + it.name + '</span>' +
+        Number(it.price).toLocaleString('ja-JP', opt) + (it.unit || '') +
+        ' <b class="' + cls + '">' + mark + Math.abs(it.diff).toLocaleString('ja-JP', opt) + '</b></div>';
     }).join('');
   }
 
