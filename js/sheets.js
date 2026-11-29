@@ -104,7 +104,9 @@ var Sheets = (function () {
     html += '<div class="row">' +
       (it.url ? '<a class="btn wide" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + (it.kind === '🎁' ? placeLink : it.kind === '🦁' ? 'ライブのアーカイブへ' : '元の記事へ') + '</a>' : '') +
       '<button class="btn sub' + (it.fb === 'good' ? ' on' : '') + '" data-fb="good">👍</button>' +
-      '<button class="btn sub' + (it.fb === 'bad' ? ' on' : '') + '" data-fb="bad">👎</button></div>';
+      '<button class="btn sub' + (it.fb === 'bad' ? ' on' : '') + '" data-fb="bad">👎</button>' +
+      // 📝＝まとめノートに残す（nokosu.js・11/30）
+      '<button class="btn sub" data-nokosu>📝 残す</button></div>';
     // 🎁（デート以外）の一番下＝読んでいて「これも好きだった」と思い出したとき用の入口（suki.js）
     var sukiKind = '';
     if (it.kind === '🎁' && UI.ipponWaku(it) !== 'デート') {
@@ -113,6 +115,11 @@ var Sheets = (function () {
       html += '<div class="row"><button class="btn sub wide" data-suki-open>💗 好きなものを思い出したら足す</button></div>';
     }
     var sh = UI.openSheet(html, onClose);
+    var nokosuBtn = sh.querySelector('[data-nokosu]');
+    if (nokosuBtn) nokosuBtn.addEventListener('click', function () {
+      UI.closeSheet();
+      Nokosu.open(Nokosu.fromCard(it));
+    });
     var sukiBtn = sh.querySelector('[data-suki-open]');
     if (sukiBtn) sukiBtn.addEventListener('click', function () {
       UI.closeSheet();
