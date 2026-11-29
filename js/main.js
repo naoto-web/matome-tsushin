@@ -28,9 +28,11 @@ var Main = (function () {
       var opt = { minimumFractionDigits: it.digits, maximumFractionDigits: it.digits };
       var cls = it.diff > 0 ? 'up' : it.diff < 0 ? 'down' : '';
       var mark = it.diff > 0 ? '▲' : it.diff < 0 ? '▼' : '±';
-      return '<div' + (it.note ? ' title="' + it.note + '"' : '') + '><span class="nm">' + it.name + '</span>' +
-        Number(it.price).toLocaleString('ja-JP', opt) + (it.unit || '') +
-        ' <b class="' + cls + '">' + mark + Math.abs(it.diff).toLocaleString('ja-JP', opt) + '</b></div>';
+      // 名前・値・前日比を3列の表にして縦をそろえる（11/29 Naoto）。単位は全部「円」
+      var t = it.note ? ' title="' + it.note + '"' : '';
+      return '<span class="nm"' + t + '>' + it.name + '</span>' +
+        '<span class="pr"' + t + '>' + Number(it.price).toLocaleString('ja-JP', opt) + '円</span>' +
+        '<b class="' + cls + '"' + t + '>' + mark + Math.abs(it.diff).toLocaleString('ja-JP', opt) + '</b>';
     }).join('');
   }
 
