@@ -53,6 +53,7 @@ input, select, textarea { font: inherit; color: var(--fg); }
 .souba b { font-weight: 700; }
 .souba b.up { color: var(--ng); }
 .souba b.down { color: var(--ok); }
+.souba .hi { color: var(--fg-dim); margin-left: 4px; font-size: 11px; }
 .souba:not([hidden]) + .install-btn { margin-left: 0; }
 .icon-btn { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; width: 38px; height: 34px; font-size: 18px; }
 .install-btn { margin-left: auto; margin-right: 8px; border: 1px solid var(--btn-line); background: var(--btn); color: var(--on-btn); border-radius: 10px; padding: 5px 10px; font-size: 13px; font-weight: 700; }
