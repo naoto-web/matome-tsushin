@@ -45,6 +45,10 @@
     <div id="archiveList" class="list"></div>
     <button id="archiveMore" class="btn sub wide" hidden>もっと見る</button>
   </section>
+  <!-- 🎧ながら聴きの棚（nagara.js・11/29） -->
+  <section id="view-nagara" class="view" hidden>
+    <div id="nagaraBody"></div>
+  </section>
   <section id="view-settings" class="view" hidden>
     <div id="settingsBody"></div>
   </section>
@@ -60,6 +64,7 @@
   <button data-tab="home" class="on"><span>🏠</span>ホーム</button>
   <!-- 📰新着タブは11/16に外した（普通の新着はシート「新着」へ分けた・画面の部品は残してある＝戻すときはこのボタンを戻す） -->
   <button data-tab="later"><span>🔖</span>あとで見る<b id="laterBadge" hidden></b></button>
+  <button data-tab="nagara"><span>🎧</span>ながら</button>
   <button data-tab="archive"><span>🗂</span>アーカイブ</button>
   <button data-tab="settings"><span>⚙️</span>設定</button>
 </nav>
@@ -76,6 +81,7 @@
 <script src="js/home.js"></script>
 <script src="js/sheets.js"></script>
 <script src="js/pages.js"></script>
+<script src="js/nagara.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
