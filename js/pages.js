@@ -182,7 +182,9 @@ var Archive = (function () {
   q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(load, 500); });
   sel.addEventListener('change', load);
   Cards.bind(el, makeLookup(function () { return items; }), {});
-  return { load: load };
+  // 見方を外から切り替える（🎁の数字が出ているときにアーカイブを開いた場合・12/7）。読み込みは呼んだ側がする
+  function setView(v) { if (view !== v) { view = v; kind = ''; } }
+  return { load: load, setView: setView };
 })();
 
 var Settings = (function () {
