@@ -154,7 +154,7 @@ var Sheets = (function () {
           document.querySelectorAll('.card[data-id="' + String(it.id).replace(/"/g, '') + '"] .state').forEach(function (s) { s.textContent = UI.ipponState(it); });
           var homeIt = UI.ipponFinished(it.done) ? Home.lookup(it.id) : null;
           if (homeIt) Home.remove(homeIt, document.querySelector('#timeline .card[data-id="' + String(it.id).replace(/"/g, '') + '"]'));
-          UI.toast('💡 ' + name + '＝' + (hyoka === '普通' ? '知ってる' : hyoka) + '、を記録しました' + (homeIt ? '（ホームから外しました）' : ''));
+          UI.toast('💡 ' + name + '＝' + (hyoka === '普通' ? '知ってる' : hyoka) + '、を記録しました');
           Check.send({ shurui: kind, name: name, hyoka: hyoka, doko: '🎁カード', id: it.id, w: Number(w), title: name })
             .catch(function (err) { UI.toast('送れませんでした：' + err.message); });
         });
@@ -176,11 +176,11 @@ var Sheets = (function () {
         it.done[w] = result;
         UI.closeSheet();
         document.querySelectorAll('.card[data-id="' + String(it.id).replace(/"/g, '') + '"] .state').forEach(function (s) { s.textContent = UI.ipponState(it); });
-        // 本命か控えに「見た」／本命に「やめた」＝ホームから外す（アーカイブには残る・11/16）
+        // 本命か控えに「見た」／本命に「やめた」＝アーカイブのタブの🎁の数字から外す（アーカイブには残る・11/16・12/7〜🎁はホームに出さない）
         var gone = UI.ipponFinished(it.done);
         var homeIt = gone ? Home.lookup(it.id) : null;
         if (homeIt) Home.remove(homeIt, document.querySelector('#timeline .card[data-id="' + String(it.id).replace(/"/g, '') + '"]'));
-        UI.toast((result === '見た' ? didBtn : '🙅 やめた') + '、を記録しました' + (homeIt ? '（ホームから外しました）' : ''));
+        UI.toast((result === '見た' ? didBtn : '🙅 やめた') + '、を記録しました');
         API.call('ippon', { id: it.id, result: result, w: Number(w), title: h ? h.title : '' }).catch(function (err) { UI.toast('送れませんでした：' + err.message); });
       });
     });
