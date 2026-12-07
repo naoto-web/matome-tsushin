@@ -86,20 +86,25 @@ var Home = (function () {
   var el = document.getElementById('timeline');
   var chipsEl = document.getElementById('chips');
 
+  // 🎁はホームに出さない（12/7 Naoto・残り続けてしまうため）。GASが「まだ見た・やめたを押していない」として返す🎁は
+  // ここで控えておき、アーカイブのタブの数字にする（見た・やめたを押すと remove で減る）。見る場所＝アーカイブの「🎁 おすすめ」
+  var ippon = [];
+
   // 読み直しても、このアプリを開いている間に読んだ記事は残す（戻ってきてから👍👎を押せるように）
   function setItems(list) {
+    ippon = list.filter(function (it) { return it.kind === '🎁'; });
+    list = list.filter(function (it) { return it.kind !== '🎁'; });
     var ids = {};
     list.forEach(function (it) { ids[it.id] = true; });
-    // 🎁は残さない（ホームに出すかどうかはGASが決める＝「見た」「やめた」を押したら外れる・11/16）
-    var kept = items.filter(function (it) { return it.read && !ids[it.id] && it.kind !== '🎁'; });
-    // 全部古い順＝届いた順に上から読む（🎁も特別扱いしない・12/7 Naoto）。同じ時刻の🎁は ふたり→ひとり→デート→曲
-    var order = { 'ふたり': 0, 'ひとり': 1, 'デート': 2, '曲': 3 };
+    var kept = items.filter(function (it) { return it.read && !ids[it.id]; });
+    // 全部古い順＝届いた順に上から読む（12/7 Naoto）
     items = list.concat(kept).sort(function (a, b) {
-      return String(a.added).localeCompare(String(b.added)) ||
-        (a.kind === '🎁' && b.kind === '🎁' ? order[UI.ipponWaku(a)] - order[UI.ipponWaku(b)] : 0);
+      return String(a.added).localeCompare(String(b.added));
     });
     render();
   }
+
+  function ipponCount() { return ippon.length; }
 
   function markRead(it, card) {
     if (!it) return;
@@ -109,11 +114,17 @@ var Home = (function () {
   }
 
   function lookup(id) {
-    for (var i = 0; i < items.length; i++) if (String(items[i].id) === String(id)) return items[i];
+    var all = items.concat(ippon);
+    for (var i = 0; i < all.length; i++) if (String(all[i].id) === String(id)) return all[i];
     return null;
   }
 
   function remove(it, card) {
+    if (it && it.kind === '🎁') {
+      ippon = ippon.filter(function (x) { return x !== it; });
+      Main.showIppon();
+      return;
+    }
     items = items.filter(function (x) { return x !== it; });
     if (card) {
       card.classList.add('gone');
@@ -168,5 +179,5 @@ var Home = (function () {
 
   Cards.bind(el, lookup, { swipe: true, onRead: markRead, onSwipe: remove });
 
-  return { setItems: setItems, remove: remove, markRead: markRead, lookup: lookup };
+  return { setItems: setItems, remove: remove, markRead: markRead, lookup: lookup, ipponCount: ipponCount };
 })();
