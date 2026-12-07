@@ -11,6 +11,7 @@ var Main = (function () {
     Home.setItems(res.items);
     laterCount = res.laterCount;
     showLater();
+    showIppon();
     var bn = document.getElementById('banner');
     bn.hidden = !res.banner;
     bn.textContent = res.banner ? res.banner.text : '';
@@ -44,6 +45,14 @@ var Main = (function () {
 
   function bumpLater(n) { laterCount += n; showLater(); }
 
+  // 🎁はホームに出さず、アーカイブのタブにまだ見た・やめたを押していない数を出す（12/7）
+  function showIppon() {
+    var n = Home.ipponCount();
+    var b = document.getElementById('ipponBadge');
+    b.hidden = n <= 0;
+    b.textContent = n;
+  }
+
   function reload() {
     var btn = document.getElementById('reloadBtn');
     btn.classList.add('spin');
@@ -62,6 +71,8 @@ var Main = (function () {
     document.querySelectorAll('.view').forEach(function (v) { v.hidden = v.id !== 'view-' + name; });
     document.getElementById('pageTitle').textContent = TITLES[name];
     window.scrollTo(0, 0);
+    // 🎁の数字が出ているときにアーカイブを開いたら、最初から「🎁 おすすめ」の見方で出す
+    if (name === 'archive' && Home.ipponCount() > 0) Archive.setView('ippon');
     if (name !== 'home') reload();
   }
 
@@ -120,5 +131,5 @@ var Main = (function () {
   }
 
   start();
-  return { bumpLater: bumpLater, reload: reload, show: show };
+  return { bumpLater: bumpLater, reload: reload, show: show, showIppon: showIppon };
 })();
