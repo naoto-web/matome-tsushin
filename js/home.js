@@ -92,12 +92,11 @@ var Home = (function () {
     list.forEach(function (it) { ids[it.id] = true; });
     // 🎁は残さない（ホームに出すかどうかはGASが決める＝「見た」「やめた」を押したら外れる・11/16）
     var kept = items.filter(function (it) { return it.read && !ids[it.id] && it.kind !== '🎁'; });
-    // 🎁今週の1本はいつも一番上（ふたり→ひとり→デート→曲の順）
+    // 全部古い順＝届いた順に上から読む（🎁も特別扱いしない・12/7 Naoto）。同じ時刻の🎁は ふたり→ひとり→デート→曲
     var order = { 'ふたり': 0, 'ひとり': 1, 'デート': 2, '曲': 3 };
     items = list.concat(kept).sort(function (a, b) {
-      return ((b.kind === '🎁') - (a.kind === '🎁')) ||
-        (a.kind === '🎁' ? order[UI.ipponWaku(a)] - order[UI.ipponWaku(b)] : 0) ||
-        String(b.added).localeCompare(String(a.added));
+      return String(a.added).localeCompare(String(b.added)) ||
+        (a.kind === '🎁' && b.kind === '🎁' ? order[UI.ipponWaku(a)] - order[UI.ipponWaku(b)] : 0);
     });
     render();
   }
