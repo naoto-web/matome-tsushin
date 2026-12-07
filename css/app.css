@@ -147,6 +147,7 @@ textarea { width: 100%; min-height: 64px; resize: vertical; }
 .tabs button span { font-size: 20px; line-height: 1.1; }
 .tabs button.on { color: var(--accent); font-weight: 700; }
 .tabs b { position: absolute; top: 6px; left: 55%; background: var(--accent); color: #fff; font-size: 10px; border-radius: 999px; padding: 0 5px; }
+.tabs b#ipponBadge { background: var(--ippon); }
 
 /* 下から出るシート */
 .sheet-back { position: fixed; inset: 0; background: rgba(30, 25, 15, .35); z-index: 10; }
