@@ -290,3 +290,4 @@ button.mitai-name-text small { margin-top: 2px; line-height: 1.4; }
 .os-btns button.on { background: var(--accent-soft); border-color: var(--accent); }
 .os-btns button:active { background: var(--accent-soft); }
 .os-note { margin: 0 0 8px; }
+.card.os .os-cmt { font-size: 12.5px; margin: 3px 0 0; padding: 4px 8px; background: var(--panel); border-radius: 8px; word-break: break-word; }
