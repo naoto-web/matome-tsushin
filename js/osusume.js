@@ -45,6 +45,9 @@ var Osusume = (function () {
   }
 
   function doneOf(x) { return (x.it.done || {})[x.w] || ''; }
+  // 💬ひとこと（12/19・バックログ#23）＝作品ごと。GAS が it.comments で返す
+  var CMT_MAX = 300;
+  function cmtOf(x) { return (x.it.comments || {})[x.w] || ''; }
   function btnOn(x, key) { var d = doneOf(x); return d === key || (key === '興味なし' && d === 'やめた'); }
   function idOf(x) { return x.it.id + '|' + x.w; }
 
@@ -82,6 +85,7 @@ var Osusume = (function () {
       (lead ? '<div class="lead">' + esc(lead) + '</div>' : '') +
       (x.doko ? '<div class="os-doko">📍 ' + esc(x.doko) + '</div>' : '') +
       (d ? '<div class="state">' + esc(STATE[d] || d) + '</div>' : '') +
+      (cmtOf(x) ? '<div class="os-cmt">💬 ' + esc(cmtOf(x)) + '</div>' : '') +
       btnsHtml(x) + '</article>';
   }
 
@@ -110,7 +114,7 @@ var Osusume = (function () {
     }
     if (!order.length) return '<div class="empty">見つかりませんでした</div>';
     var n = order.filter(function (x) { return !doneOf(x); }).length;
-    return '<div class="note os-note">まだ押していない作品 ' + n + '本が上にあります。見たら👍😐👎、知っていたら💡、気が乗らなければ🙅。押したものは、次に開いたとき下に回ります。</div>' +
+    return '<div class="note os-note">まだ押していない作品 ' + n + '本が上にあります。見たら👍😐👎、知っていたら💡、気が乗らなければ🙅。押したものは、次に開いたとき下に回ります。作品を押すと、💬ひとことも書けます。</div>' +
       order.map(rowHtml).join('');
   }
 
@@ -148,6 +152,11 @@ var Osusume = (function () {
   function setDone(x, v) {
     x.it.done = x.it.done || {};
     if (v) x.it.done[x.w] = v; else delete x.it.done[x.w];
+  }
+
+  function setCmt(x, c) {
+    x.it.comments = x.it.comments || {};
+    if (c) x.it.comments[x.w] = c; else delete x.it.comments[x.w];
   }
 
   function send(x, result, before) {
@@ -210,6 +219,9 @@ var Osusume = (function () {
         ((g.eigyo || g.url) ? '<p class="note">' + esc(g.eigyo || '') + (g.url ? '　<a href="' + esc(g.url) + '" target="_blank" rel="noopener">お店のページへ</a>' : '') + '</p>' : '') : '') +
       (x.hyoi ? '<h3>👫 ひょいと</h3><p>' + esc(x.hyoi) + '</p>' : '') +
       '<div data-os-sheet="' + esc(idOf(x)) + '">' + btnsHtml(x) + '</div>' +
+      '<h3>💬 ひとこと</h3><textarea id="osCmt" maxlength="' + CMT_MAX + '" placeholder="例：前半はだるいけど最後が最高／ひょいは途中で寝た">' + esc(cmtOf(x)) + '</textarea>' +
+      '<div class="note">' + CMT_MAX + '文字まで。空にして保存すると消えます。次のおすすめを選ぶ材料になります。</div>' +
+      '<div class="row"><button class="btn sub wide" data-os-cmt-save>💬 ひとことを保存</button></div>' +
       '<div class="row">' + (x.url ? '<a class="btn wide" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + (date ? '場所のページへ' : song ? '聴く場所へ' : '見る場所へ') + '</a>' : '') +
       '<button class="btn sub" data-os-nokosu>📝 残す</button></div>' +
       (date ? '' : '<div class="row"><button class="btn sub wide" data-os-suki>💗 好きなものを思い出したら足す</button></div>');
@@ -218,6 +230,19 @@ var Osusume = (function () {
     sh.querySelector('[data-os-sheet]').addEventListener('click', function (e) {
       var b = e.target.closest('[data-os-press]');
       if (b) press(x, b.dataset.osPress, b);
+    });
+    sh.querySelector('[data-os-cmt-save]').addEventListener('click', function () {
+      var before = cmtOf(x);
+      var c = sh.querySelector('#osCmt').value.trim().substring(0, CMT_MAX);
+      if (c === before) { UI.toast('変更はありません'); return; }
+      setCmt(x, c);
+      refresh(x);
+      UI.toast(c ? '💬 ひとことを保存しました' : '💬 ひとことを消しました');
+      API.call('ippon', { id: x.it.id, w: Number(x.w), result: 'コメント', comment: c, title: x.w === '0' ? '' : x.title }).catch(function (err) {
+        setCmt(x, before);
+        refresh(x);
+        UI.toast('保存できませんでした：' + err.message);
+      });
     });
     sh.querySelector('[data-os-nokosu]').addEventListener('click', function () {
       UI.closeSheet();
