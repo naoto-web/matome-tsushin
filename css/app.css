@@ -277,3 +277,16 @@ button.mitai-name-text small { margin-top: 2px; line-height: 1.4; }
 .ng-memo { width: 100%; margin-top: 6px; border: 1px dashed var(--line); background: none; border-radius: 10px; padding: 5px 0; font-size: 12.5px; color: var(--fg-dim); }
 .ng-memo:active { background: var(--accent-soft); }
 .ng-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+/* 🎁おすすめ＝作品の一覧（osusume.js・12/19） */
+.card.os { cursor: pointer; }
+.card.os .os-doko { font-size: 12px; color: var(--fg-dim); margin: 0 0 4px; }
+.card.os .state { margin: 2px 0 0; color: var(--ippon); font-weight: 700; }
+.card.os.pressed .title, .card.os.pressed .lead, .card.os.pressed .os-doko { opacity: .6; }
+.os-btns { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin-top: 6px; }
+.os-btns button { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 4px 0 3px; font-size: 17px; line-height: 1.2; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-width: 0; }
+/* 「見たことある」「行ったことある」は2行に折り返してよい（切らない） */
+.os-btns button small { font-size: 9px; line-height: 1.15; color: var(--fg-dim); letter-spacing: -.03em; text-align: center; max-width: 100%; }
+.os-btns button.on { background: var(--accent-soft); border-color: var(--accent); }
+.os-btns button:active { background: var(--accent-soft); }
+.os-note { margin: 0 0 8px; }
