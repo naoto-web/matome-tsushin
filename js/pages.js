@@ -104,14 +104,22 @@ var Archive = (function () {
     return STATE_LABEL[it.state] || it.state;
   }
 
+  // 🎁は全部まとめて受け取り、種類のしぼり込みは画面でする（12/19〜 作品の一覧＝osusume.js）
   function params(extra) {
     var p = { view: view, genre: sel.value, q: q.value.trim() };
-    if (view === 'ippon' && kind) p.kind = kind;
     if (extra) Object.keys(extra).forEach(function (k) { p[k] = extra[k]; });
     return p;
   }
 
-  function render() {
+  function render(resort) {
+    if (view === 'ippon') {
+      kinds = Osusume.countKinds(items);
+      renderViews();
+      info.textContent = Osusume.info(items, kind);
+      el.innerHTML = Osusume.listHtml(items, kind, resort !== false);
+      moreBtn.hidden = true;
+      return;
+    }
     renderViews();
     info.textContent = total + '件' + (total > items.length ? '（新しい' + items.length + '件を表示）' : '');
     el.innerHTML = items.length ? items.map(function (it) { return UI.cardHtml(it, { state: stateOf(it) }); }).join('')
@@ -168,9 +176,11 @@ var Archive = (function () {
     var b = e.target.closest('[data-kind]');
     if (!b || b.dataset.kind === kind) return;
     kind = b.dataset.kind;
-    load();
+    render(true);
+    window.scrollTo(0, 0);
   });
   moreBtn.addEventListener('click', more);
+  Osusume.bind(el);
 
   function fillGenres() {
     var cur = sel.value;
