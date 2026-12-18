@@ -86,8 +86,8 @@ var Home = (function () {
   var el = document.getElementById('timeline');
   var chipsEl = document.getElementById('chips');
 
-  // 🎁はホームに出さない（12/7 Naoto・残り続けてしまうため）。GASが「まだ見た・やめたを押していない」として返す🎁は
-  // ここで控えておき、アーカイブのタブの数字にする（見た・やめたを押すと remove で減る）。見る場所＝アーカイブの「🎁 おすすめ」
+  // 🎁はホームに出さない（12/7 Naoto・残り続けてしまうため）。GASが「まだ押していない作品がある」として返す🎁は
+  // ここで控えておき、アーカイブのタブの数字にする（作品ごとに押すと osusume.js がここの done を書きかえて減る）。見る場所＝アーカイブの「🎁 おすすめ」
   var ippon = [];
 
   // 読み直しても、このアプリを開いている間に読んだ記事は残す（戻ってきてから👍👎を押せるように）
@@ -104,7 +104,10 @@ var Home = (function () {
     render();
   }
 
-  function ipponCount() { return ippon.length; }
+  // 12/19〜 まだ押していない作品の数（1枚に本命＋控えで3本・osusume.js）
+  function ipponCount() {
+    return ippon.reduce(function (n, it) { return n + Osusume.unpressed(it); }, 0);
+  }
 
   function markRead(it, card) {
     if (!it) return;
